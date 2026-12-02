@@ -33,7 +33,9 @@ class StatsViewModel @Inject constructor(
             initialValue = StatsSnapshot()
         )
 
-    fun setRange(days: Int) { _range.value = days }
+    fun setRange(days: Int) {
+        _range.value = days
+    }
 
     fun labelFor(epochDay: Long): String =
         if (_range.value > 10) time.dateLabel(epochDay) else time.shortDay(epochDay)
