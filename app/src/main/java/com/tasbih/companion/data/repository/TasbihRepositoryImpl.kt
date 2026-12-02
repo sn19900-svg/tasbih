@@ -27,8 +27,15 @@ class TasbihRepositoryImpl @Inject constructor(
         statsDao.observeDay(dhikrId, time.today()).map { it ?: 0 }
 
     override fun observeTotals(): Flow<List<DhikrTotal>> =
-        statsDao.observeTotals().map { rows ->
-            rows.map { DhikrTotal(dhikrId = it.dhikrId, title = it.title, total = it.total) }
+        statsDao.observeTotals(time.today()).map { rows ->
+            rows.map {
+                DhikrTotal(
+                    dhikrId = it.dhikrId,
+                    title = it.title,
+                    total = it.total,
+                    today = it.today
+                )
+            }
         }
 
     override fun observeDailyStats(fromDay: Long, toDay: Long): Flow<List<DayStat>> =
@@ -59,13 +66,8 @@ class TasbihRepositoryImpl @Inject constructor(
     }
 
     override suspend fun increment(dhikrId: Long, amount: Int): Int {
-        val day = time.today()
-        statsDao.increment(dhikrId, day, amount)
-        val total = dhikrDao.byId(dhikrId)?.let {
-            statsDao.observeTotals()
-            0
-        } ?: 0
-        return total
+        statsDao.increment(dhikrId, time.today(), amount)
+        return amount
     }
 
     override suspend fun resetToday(dhikrId: Long) {

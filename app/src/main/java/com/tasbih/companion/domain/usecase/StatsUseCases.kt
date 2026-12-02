@@ -2,6 +2,7 @@ package com.tasbih.companion.domain.usecase
 
 import com.tasbih.companion.core.platform.TimeProvider
 import com.tasbih.companion.domain.model.DayStat
+import com.tasbih.companion.domain.model.DhikrTotal
 import com.tasbih.companion.domain.repository.TasbihRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
